@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>자유롭게 소리를 지르는 방법</title>
+
+    <!-- 3D 모델(glb)을 보여주는 도구. 인터넷 연결이 필요해요 -->
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 포스터 전체를 감싸는 틀. 모든 에셋이 이 안에 배치돼요 -->
+    <div class="poster">
+      <!-- 레이아웃 이미지 4장 (순서 중요: 기본, 진동1, 진동2, 진동3) -->
+      <img
+        class="layout-img is-visible"
+        src="assets/layout-default.png"
+        alt=""
+      />
+      <img class="layout-img" src="assets/layout-shake1.png" alt="" />
+      <img class="layout-img" src="assets/layout-shake2.png" alt="" />
+      <img class="layout-img" src="assets/layout-shake3.png" alt="" />
+
+      <!-- 컨페티 배경 -->
+      <img class="confetti" src="assets/confetti.png" alt="" />
+
+      <!-- 얼굴 3개는 script.js가 여기에 자동으로 만들어 줘요 -->
+      <div class="faces-layer"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

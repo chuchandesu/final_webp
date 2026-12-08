@@ -2,37 +2,82 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>자유롭게 소리를 지르는 방법</title>
-
-    <!-- 3D 모델(glb)을 보여주는 도구. 인터넷 연결이 필요해요 -->
+    <link rel="stylesheet" href="./style/reset.css" />
+    <link rel="stylesheet" href="./style/style.css" />
+    <script
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+      integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+      crossorigin="anonymous"
+    ></script>
+    <!-- 3D용 -->
     <script
       type="module"
       src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
     ></script>
-
-    <link rel="stylesheet" href="style.css" />
+    <script src="./js/script.js" defer></script>
   </head>
   <body>
-    <!-- 포스터 전체를 감싸는 틀. 모든 에셋이 이 안에 배치돼요 -->
-    <div class="poster">
-      <!-- 레이아웃 이미지 4장 (순서 중요: 기본, 진동1, 진동2, 진동3) -->
-      <img
-        class="layout-img is-visible"
-        src="assets/layout-default.png"
-        alt=""
-      />
-      <img class="layout-img" src="assets/layout-shake1.png" alt="" />
-      <img class="layout-img" src="assets/layout-shake2.png" alt="" />
-      <img class="layout-img" src="assets/layout-shake3.png" alt="" />
+    <div class="viewport">
+      <!-- 레이아웃 -->
+      <div class="layout-wrap">
+        <img class="layout-default" src="./assets/layout-default.png" />
+        <img class="layout-shake1" src="./assets/layout-shake1.png" />
+        <img class="layout-shake2" src="./assets/layout-shake2.png" />
+        <img class="layout-shake3" src="./assets/layout-shake3.png" />
+      </div>
 
       <!-- 컨페티 배경 -->
-      <img class="confetti" src="assets/confetti.png" alt="" />
+      <img class="confetti" src="./assets/confetti.png" />
 
-      <!-- 얼굴 3개는 script.js가 여기에 자동으로 만들어 줘요 -->
-      <div class="faces-layer"></div>
+      <!-- 백인 얼굴 -->
+      <div class="face face-white">
+        <model-viewer
+          class="model-default show"
+          src="./assets/white-default.glb"
+        ></model-viewer>
+        <model-viewer
+          class="model-hover"
+          src="./assets/white-hover.glb"
+        ></model-viewer>
+        <model-viewer
+          class="model-click"
+          src="./assets/white-click.glb"
+        ></model-viewer>
+      </div>
+
+      <!-- 흑인 얼굴 -->
+      <div class="face face-black">
+        <model-viewer
+          class="model-default show"
+          src="./assets/black-default.glb"
+        ></model-viewer>
+        <model-viewer
+          class="model-hover"
+          src="./assets/black-hover.glb"
+        ></model-viewer>
+        <model-viewer
+          class="model-click"
+          src="./assets/black-click.glb"
+        ></model-viewer>
+      </div>
+
+      <!-- 아시안 얼굴 -->
+      <div class="face face-asian">
+        <model-viewer
+          class="model-default show"
+          src="./assets/asian-default.glb"
+        ></model-viewer>
+        <model-viewer
+          class="model-hover"
+          src="./assets/asian-hover.glb"
+        ></model-viewer>
+        <model-viewer
+          class="model-click"
+          src="./assets/asian-click.glb"
+        ></model-viewer>
+      </div>
     </div>
-
-    <script src="script.js"></script>
   </body>
 </html>

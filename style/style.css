@@ -1,0 +1,211 @@
+.viewport {
+  width: 1536px;
+  height: 695px;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  user-select: none;
+  touch-action: none; /* 터치할 때 화면이 스크롤되지 않게 */
+}
+
+/* ---------- 레이아웃 + 타이틀 진동 ---------- */
+.layout-wrap img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* 진동 이미지*/
+.layout-shake1,
+.layout-shake2,
+.layout-shake3 {
+  visibility: hidden;
+}
+
+/* 누르는 동안(shake 클래스): 기본 숨기고 진동 이미지 3장이 번갈아 나옴 */
+.layout-wrap.shake .layout-default {
+  visibility: hidden;
+}
+/* ★ 0.18s 가 진동 속도예요. 숫자가 작을수록 빨라요 */
+.layout-wrap.shake .layout-shake1 {
+  animation: flash1 0.18s steps(1) infinite;
+}
+.layout-wrap.shake .layout-shake2 {
+  animation: flash2 0.18s steps(1) infinite;
+}
+.layout-wrap.shake .layout-shake3 {
+  animation: flash3 0.18s steps(1) infinite;
+}
+
+@keyframes flash1 {
+  0% {
+    visibility: visible;
+  }
+  33% {
+    visibility: hidden;
+  }
+}
+@keyframes flash2 {
+  0% {
+    visibility: hidden;
+  }
+  33% {
+    visibility: visible;
+  }
+  66% {
+    visibility: hidden;
+  }
+}
+@keyframes flash3 {
+  0% {
+    visibility: hidden;
+  }
+  66% {
+    visibility: visible;
+  }
+}
+
+/* ---------- 컨페티 ---------- */
+.confetti {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transition: transform 0.4s ease-out; /* 부드럽게 따라오고 돌아가게 */
+}
+
+/* ---------- 얼굴 공통 ---------- */
+.face {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%; /* left, top이 얼굴의 "중심"이 되게 */
+  pointer-events: none;
+  /* 튕기듯이 밀려나는 움직임 */
+  transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+.face model-viewer {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: transparent;
+  --poster-color: transparent;
+}
+.face model-viewer::part(default-progress-bar) {
+  display: none;
+}
+
+/* show 클래스가 붙은 모델만 보임 (기본/호버/클릭 중 하나) */
+.face model-viewer.show {
+  opacity: 1;
+}
+
+/* ★ 얼굴별 위치(left, top)와 크기(width), 앞뒤 순서(z-index) */
+.face-white {
+  left: 35%;
+  top: 41%;
+  width: 580px;
+  z-index: 12;
+}
+.face-black {
+  left: 62%;
+  top: 35%;
+  width: 440px;
+  z-index: 11;
+}
+.face-asian {
+  left: 50%;
+  top: 71%;
+  width: 430px;
+  z-index: 13;
+}
+
+/* ---------- 호버: 화를 참는 듯 바들바들 ---------- */
+/* ★ 숫자를 키우면 세게 떨려요. 0.12s가 작을수록 빨리 떨려요 */
+.face.hovering model-viewer.show {
+  animation: tremble 0.12s steps(1) infinite;
+}
+
+@keyframes tremble {
+  0% {
+    transform: translate(1px, 0) rotate(0.6deg);
+  }
+  25% {
+    transform: translate(-1px, 1px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate(0, -1px) rotate(0.4deg);
+  }
+  75% {
+    transform: translate(-1px, 0) rotate(-0.4deg);
+  }
+}
+
+/* ---------- 클릭: 분노가 터지듯 더 세게 떨림 ---------- */
+.face.pressing model-viewer.show {
+  animation: tremble-hard 0.08s steps(1) infinite;
+}
+
+@keyframes tremble-hard {
+  0% {
+    transform: translate(3px, -2px) rotate(1.5deg);
+  }
+  25% {
+    transform: translate(-3px, 2px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate(2px, 3px) rotate(1deg);
+  }
+  75% {
+    transform: translate(-2px, -3px) rotate(-1deg);
+  }
+}
+
+/* 백인만 호버할 때 위치가 밀리면 이 숫자로 보정 (필요 없으면 이 블록 삭제) */
+.face-white.hovering {
+  margin-left: 23px;
+}
+
+/* ---------- 클릭: 누른 얼굴 확대 + 나머지 살짝 튕겨 나감 ---------- */
+/* viewport에 click-white 같은 클래스가 붙으면 아래 규칙이 작동해요 */
+.click-white .face-white {
+  transform: scale(1.5);
+  z-index: 30;
+}
+.click-white .face-black {
+  transform: translate(30px, 0);
+}
+.click-white .face-asian {
+  transform: translate(10px, 28px);
+}
+
+.click-black .face-black {
+  transform: scale(1.5);
+  z-index: 30;
+}
+.click-black .face-white {
+  transform: translate(-30px, 0);
+}
+.click-black .face-asian {
+  transform: translate(-10px, 28px);
+}
+
+.click-asian .face-asian {
+  transform: scale(1.5);
+  z-index: 30;
+}
+.click-asian .face-white {
+  transform: translate(-10px, -28px);
+}
+.click-asian .face-black {
+  transform: translate(10px, -28px);
+}
